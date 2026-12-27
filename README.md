@@ -1,5 +1,7 @@
 # NetPeek
 
+*AI生成项目*
+
 一款面向 Windows 11 的极简、纯原生、超低后台占用网络监控托盘小工具（C++20 / Win32 / Direct2D / DWM Acrylic）。
 
 ## 核心特性
