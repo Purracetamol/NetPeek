@@ -1,0 +1,26 @@
+# Build outputs
+/build/
+/out/
+/cmake-build-*/
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.res
+
+# Runtime portable data
+netpeek_usage.tsv
+netpeek_usage.tsv.tmp
+
+# IDE & Editor
+/.vs/
+/.vscode/
+/.idea/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+.DS_Store
+Thumbs.db
