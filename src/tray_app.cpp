@@ -313,7 +313,10 @@ void TrayApp::ToggleFlyout() {
     nii.hWnd = hwnd_;
     nii.uID = kTrayIconId;
     RECT icon_rect{};
-    const bool has_anchor = SUCCEEDED(Shell_NotifyIconGetRect(&nii, &icon_rect));
+    const bool has_anchor =
+        SUCCEEDED(Shell_NotifyIconGetRect(&nii, &icon_rect)) &&
+        icon_rect.right > icon_rect.left &&
+        icon_rect.bottom > icon_rect.top;
 
     flyout_.ShowAtAnchor(icon_rect, has_anchor, adapter, usage);
 }
@@ -452,12 +455,15 @@ LRESULT TrayApp::HandleMessage(UINT msg, WPARAM wparam, LPARAM lparam) {
 
     switch (msg) {
     case kMsgTrayCallback: {
+        // Under NOTIFYICON_VERSION_4, a single left-click emits WM_LBUTTONUP followed by NIN_SELECT,
+        // and a single right-click emits WM_RBUTTONUP followed by WM_CONTEXTMENU.
+        // Handle only the semantic v4 events so a single click never toggles open-then-closed.
         const UINT event = LOWORD(lparam);
-        if (event == NIN_SELECT || event == NIN_KEYSELECT || event == WM_LBUTTONUP) {
+        if (event == NIN_SELECT || event == NIN_KEYSELECT) {
             ToggleFlyout();
             return 0;
         }
-        if (event == WM_CONTEXTMENU || event == WM_RBUTTONUP) {
+        if (event == WM_CONTEXTMENU) {
             ShowContextMenu();
             return 0;
         }
